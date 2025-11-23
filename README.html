@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社最強ポータルサイト - README</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h1 {
+            font-size: 42px;
+            color: #111;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            font-weight: 400;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            color: #667eea;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .back-link:hover {
+            color: #764ba2;
+            transform: translateX(-5px);
+        }
+        
+        h2 {
+            font-size: 32px;
+            color: #111;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        h2::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        h3 {
+            font-size: 24px;
+            color: #333;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+        
+        h4 {
+            font-size: 20px;
+            color: #555;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 18px;
+            color: #555;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        code {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 14px;
+            color: #e83e8c;
+            font-weight: 600;
+        }
+        
+        pre {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-left: 5px solid #667eea;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+            color: #fff;
+            font-weight: 400;
+        }
+        
+        strong {
+            color: #111;
+            font-weight: 700;
+        }
+        
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-left: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-list li {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 0;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 50px;
+        }
+        
+        .feature-list li::before {
+            content: "✨";
+            position: absolute;
+            left: 15px;
+            top: 20px;
+            font-size: 20px;
+        }
+        
+        .feature-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .link-list {
+            list-style: none;
+            margin-left: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+        
+        .link-list li {
+            margin-bottom: 0;
+            padding-left: 0;
+        }
+        
+        .link-list a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .link-list a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            text-decoration: none;
+        }
+        
+        .link-list a::before {
+            content: "🔗";
+            font-size: 20px;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            border-left: 5px solid #667eea;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 5px solid #f59e0b;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .success-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-left: 5px solid #10b981;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        .badge-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .badge-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+            
+            h2 {
+                font-size: 26px;
+            }
+            
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .link-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">
+            <span>←</span>
+            <span>ポータルサイトに戻る</span>
+        </a>
+        
+        <div class="header">
+            <h1>株式会社最強ポータルサイト</h1>
+            <p class="subtitle">営業マン教育用ポータルサイト - 各営業マンのKPI、課題、TODOを確認し、自己分析をサポート</p>
+        </div>
+        
+        <h2>✨ 機能</h2>
+        <ul class="feature-list">
+            <li><strong>営業マン一覧</strong><br>全営業マンのカード表示、全体KPI・チーム別KPI表示</li>
+            <li><strong>検索機能</strong><br>営業マン名で検索</li>
+            <li><strong>ダッシュボード</strong><br>個人のKPI、課題、TODOを一覧表示、目標進捗管理</li>
+            <li><strong>自己分析</strong><br>KPIデータを基にした分析と改善提案</li>
+            <li><strong>シフト・勤怠管理</strong><br>シフト表と勤怠管理</li>
+            <li><strong>MVP</strong><br>週間MVPの表彰</li>
+            <li><strong>月初MTG</strong><br>月初ミーティングの記録</li>
+            <li><strong>1on1ログ</strong><br>1on1ミーティングの記録</li>
+            <li><strong>顧客管理</strong><br>顧客情報・開通状況・クレーム対応の管理</li>
+            <li><strong>ナレッジベース管理</strong><br>営業ナレッジの管理</li>
+        </ul>
+        
+        <h2>📁 ファイル構成</h2>
+        <pre><code>ポータルサイト/
+├── index.html                    # メインページ（営業マン一覧）
+├── dashboard.html                 # ダッシュボード（個人用）
+├── best-of-week.html             # MVPページ
+├── monthly-meeting.html          # 月初MTGページ
+├── oneonone.html                 # 1on1ログページ
+├── customer-management.html      # 顧客管理ページ
+├── knowledge-admin.html          # ナレッジベース管理ページ
+├── shift-attendance.html         # シフト・勤怠管理ページ
+├── css/
+│   ├── style.css                 # 共通スタイル
+│   ├── dashboard.css            # ダッシュボード用スタイル
+│   ├── best-of-week.css         # MVP用スタイル
+│   ├── monthly-meeting.css      # 月初MTG用スタイル
+│   ├── oneonone.css             # 1on1ログ用スタイル
+│   ├── customer-management.css  # 顧客管理用スタイル
+│   ├── knowledge-admin.css      # ナレッジ管理用スタイル
+│   └── shift-attendance.css     # シフト・勤怠管理用スタイル
+├── js/
+│   ├── main.js                  # メインページのスクリプト
+│   ├── dashboard.js             # ダッシュボードのスクリプト
+│   ├── best-of-week.js          # MVP用スクリプト
+│   ├── oneonone.js              # 1on1ログ用スクリプト
+│   ├── customer-management.js   # 顧客管理用スクリプト
+│   ├── knowledge-admin.js       # ナレッジ管理用スクリプト
+│   ├── knowledge-processor.js   # ナレッジ処理用スクリプト
+│   ├── data-quality-checker.js  # データ品質チェック用スクリプト
+│   └── shift-attendance.js      # シフト・勤怠管理用スクリプト
+├── data/                        # データ保存用ディレクトリ
+└── README.md                    # このファイル</code></pre>
+        
+        <h2>🚀 使用方法</h2>
+        
+        <h3>1. ローカルサーバーで起動</h3>
+        <div class="info-box">
+            <p><strong>重要:</strong> Markdownファイルを読み込むため、ローカルサーバーで起動する必要があります。</p>
+        </div>
+        
+        <h4>方法1: Pythonを使用 <span class="badge badge-primary">推奨</span></h4>
+        <pre><code>cd "/Users/matsumotoryuta/Desktop/Cursor 最強/組織づくり/営業管理/ポータルサイト"
+python3 -m http.server 8000</code></pre>
+        <p>ブラウザで <a href="http://localhost:8000" target="_blank">http://localhost:8000</a> にアクセス</p>
+        
+        <h4>方法2: Node.jsを使用</h4>
+        <pre><code>cd "/Users/matsumotoryuta/Desktop/Cursor 最強/組織づくり/営業管理/ポータルサイト"
+npx http-server -p 8000</code></pre>
+        <p>ブラウザで <a href="http://localhost:8000" target="_blank">http://localhost:8000</a> にアクセス</p>
+        
+        <h4>方法3: VS CodeのLive Server拡張機能</h4>
+        <ol>
+            <li>VS Codeでポータルサイトフォルダを開く</li>
+            <li><code>index.html</code> を右クリック</li>
+            <li>"Open with Live Server" を選択</li>
+        </ol>
+        
+        <h3>2. 営業マンのダッシュボードを表示</h3>
+        <ol>
+            <li>メインページで営業マンカードをクリック</li>
+            <li>または、URLパラメータで指定: <code>dashboard.html?name=宇治野 琉空</code></li>
+        </ol>
+        
+        <h2>🔗 各ページへのリンク</h2>
+        <ul class="link-list">
+            <li><a href="index.html">メインページ（ホーム）</a></li>
+            <li><a href="dashboard.html">ダッシュボード（個人用）</a></li>
+            <li><a href="best-of-week.html">MVP</a></li>
+            <li><a href="monthly-meeting.html">月初MTG</a></li>
+            <li><a href="oneonone.html">1on1ログ</a></li>
+            <li><a href="customer-management.html">顧客管理</a></li>
+            <li><a href="knowledge-admin.html">ナレッジベース管理</a></li>
+            <li><a href="shift-attendance.html">シフト・勤怠管理</a></li>
+        </ul>
+        
+        <h2>📊 データ構造</h2>
+        <p>各営業マンのフォルダに以下のファイルが必要です：</p>
+        <ul>
+            <li><code>KPI-2025-01-第1週.md</code>: KPIデータ</li>
+            <li><code>課題-2025-01-第1週.md</code>: 課題データ</li>
+            <li><code>TODO-2025-01-第1週.md</code>: TODOデータ</li>
+        </ul>
+        
+        <h2>⚙️ カスタマイズ</h2>
+        
+        <h3>営業マンリストの追加</h3>
+        <p><code>js/main.js</code> の <code>salesmen</code> 配列に営業マン名を追加してください。</p>
+        
+        <h3>チームの追加・変更</h3>
+        <p><code>js/dashboard.js</code> と <code>js/main.js</code> の <code>teamMapping</code> オブジェクトを編集してください。</p>
+        
+        <h3>週次データの追加</h3>
+        <p><code>dashboard.html</code> の <code>&lt;select id="week-select"&gt;</code> に週を追加してください。</p>
+        
+        <h2>💾 データ保存</h2>
+        <div class="info-box">
+            <p>以下のデータはブラウザのlocalStorageに保存されます：</p>
+            <ul>
+                <li><strong>KPIデータ</strong>: <code>kpi_data_{営業マン名}_{日付}</code></li>
+                <li><strong>顧客データ</strong>: <code>customers_data</code></li>
+                <li><strong>チーム選択</strong>: <code>selected_team_{営業マン名}</code></li>
+                <li><strong>目標設定</strong>: <code>personal_goals_{営業マン名}</code></li>
+            </ul>
+        </div>
+        
+        <h2>⚠️ 注意事項</h2>
+        <div class="warning-box">
+            <ul>
+                <li>Markdownファイルを読み込むため、ローカルサーバーで起動する必要があります</li>
+                <li>ファイルパスは相対パスで指定しています</li>
+                <li>営業マン名にスペースが含まれる場合は、URLエンコードされます</li>
+            </ul>
+        </div>
+        
+        <h2>🔧 トラブルシューティング</h2>
+        
+        <h3>ファイルが読み込めない</h3>
+        <div class="warning-box">
+            <ul>
+                <li>ローカルサーバーで起動しているか確認</li>
+                <li>ファイルパスが正しいか確認</li>
+                <li>ブラウザのコンソールでエラーを確認</li>
+            </ul>
+        </div>
+        
+        <h3>スタイルが適用されない</h3>
+        <div class="warning-box">
+            <ul>
+                <li>CSSファイルのパスが正しいか確認</li>
+                <li>ブラウザのキャッシュをクリア</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+
